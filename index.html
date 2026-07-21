@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revit Architecture Diagnostic Exam System</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div>
+    <h1>Revit Architecture Diagnostic Exam</h1>
+    <p>TMAX Construkt Competency Assessment System</p>
+  </div>
+  <div class="header-actions">
+    <span id="timerDisplay">03:00:00</span>
+    <button id="adminBtn" class="secondary">Admin Dashboard</button>
+  </div>
+</header>
+
+<main class="app-shell">
+  <section id="loginView" class="panel narrow">
+    <h2>Candidate Login</h2>
+    <div class="form-grid">
+      <label>Full Name<input id="candidateName" required></label>
+      <label>Candidate ID<input id="candidateId" required></label>
+      <label>Position Applied For<input id="position" value="Revit Architecture"></label>
+      <label>Email Address<input id="email" type="email"></label>
+    </div>
+    <div class="notice">
+      <strong>Exam Structure</strong>
+      <p>30 Multiple Choice · 20 True/False · 20 Identification · Practical Assessment</p>
+    </div>
+    <button id="startExamBtn">Start Examination</button>
+  </section>
+
+  <section id="examView" class="hidden">
+    <div class="exam-layout">
+      <aside class="sidebar panel">
+        <h3>Question Navigator</h3>
+        <div id="navigator"></div>
+        <div class="legend">
+          <span><i class="answered"></i>Answered</span>
+          <span><i class="current"></i>Current</span>
+          <span><i></i>Unanswered</span>
+        </div>
+      </aside>
+
+      <section class="panel exam-main">
+        <div class="exam-meta">
+          <div><strong id="candidateDisplay"></strong><br><span id="partDisplay"></span></div>
+          <div><span id="questionCounter"></span></div>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div id="questionArea"></div>
+        <div class="exam-controls">
+          <button id="prevBtn" class="secondary">Previous</button>
+          <button id="saveBtn" class="secondary">Save Progress</button>
+          <button id="nextBtn">Next</button>
+          <button id="submitExamBtn" class="danger hidden">Submit Exam</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="resultView" class="panel hidden">
+    <h2>Candidate Result</h2>
+    <div class="result-grid">
+      <div><span>Candidate</span><strong id="rName"></strong></div>
+      <div><span>Multiple Choice</span><strong id="rMCQ"></strong></div>
+      <div><span>True/False</span><strong id="rTF"></strong></div>
+      <div><span>Identification</span><strong id="rID"></strong></div>
+      <div><span>Theory Total</span><strong id="rTheory"></strong></div>
+      <div><span>Competency</span><strong id="rLevel"></strong></div>
+    </div>
+    <p class="muted">Practical score will be added by the assessor through the Admin Dashboard.</p>
+    <div class="actions">
+      <button id="printResultBtn">Print Result</button>
+      <button id="newExamBtn" class="secondary">New Candidate</button>
+    </div>
+  </section>
+
+  <section id="adminView" class="hidden">
+    <div class="panel">
+      <div class="admin-top">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p class="muted">Review results and enter practical assessment scores.</p>
+        </div>
+        <button id="closeAdminBtn" class="secondary">Close</button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Candidate</th><th>ID</th><th>Theory</th><th>Practical</th><th>Total</th><th>Level</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="resultsTable"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button id="exportCsvBtn">Export CSV</button>
+        <button id="clearResultsBtn" class="danger">Clear Results</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="practicalModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Practical Assessment</h2>
+      <p id="practicalCandidate"></p>
+      <div id="practicalForm"></div>
+      <label>Assessor Remarks<textarea id="assessorRemarks"></textarea></label>
+      <div class="actions">
+        <button id="savePracticalBtn">Save Practical Score</button>
+        <button id="cancelPracticalBtn" class="secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>Revit Architecture Diagnostic Exam System</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+
+:root{
+ --bg:#eef1f5;--card:#fff;--text:#182230;--muted:#667085;
+ --primary:#155eef;--primary2:#004eeb;--border:#d0d5dd;
+ --danger:#d92d20;--success:#12b76a;--warning:#f79009;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+.app-header{background:#101828;color:#fff;padding:20px max(20px,calc((100% - 1240px)/2));display:flex;justify-content:space-between;align-items:center}
+.app-header h1{margin:0 0 4px;font-size:1.55rem}.app-header p{margin:0;color:#d0d5dd}
+.header-actions{display:flex;gap:12px;align-items:center}#timerDisplay{font-size:1.25rem;font-weight:700;background:#1d2939;padding:10px 14px;border-radius:8px}
+.app-shell{max-width:1240px;margin:26px auto;padding:0 18px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:0 5px 18px rgba(16,24,40,.06)}
+.narrow{max-width:760px;margin:40px auto}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-weight:700;display:block}input,textarea{width:100%;margin-top:7px;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font:inherit}
+textarea{min-height:90px;resize:vertical}.notice{background:#eff4ff;border-radius:10px;padding:14px;margin:18px 0}
+button{border:0;border-radius:8px;padding:11px 16px;background:var(--primary);color:#fff;font-weight:700;cursor:pointer}
+button:hover{background:var(--primary2)}button.secondary{background:#475467}button.danger{background:var(--danger)}
+.hidden{display:none!important}.exam-layout{display:grid;grid-template-columns:260px 1fr;gap:18px}
+.sidebar{align-self:start;position:sticky;top:14px}.sidebar h3{margin-top:0}
+#navigator{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.nav-q{padding:8px 0;background:#f2f4f7;color:#344054;border:1px solid var(--border)}
+.nav-q.answered{background:#d1fadf;color:#05603a}.nav-q.current{outline:3px solid #84adff}
+.legend{margin-top:16px;display:grid;gap:8px;font-size:.84rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}.legend i{width:14px;height:14px;border:1px solid var(--border);background:#f2f4f7;border-radius:3px}.legend i.answered{background:#d1fadf}.legend i.current{outline:2px solid #84adff}
+.exam-main{min-height:560px}.exam-meta{display:flex;justify-content:space-between;padding-bottom:14px}.exam-meta span,.muted{color:var(--muted)}
+.progress{height:10px;background:#eaecf0;border-radius:999px;overflow:hidden;margin-bottom:22px}.progress div{height:100%;width:0;background:var(--primary)}
+.question-card h3{line-height:1.45}.options{display:grid;gap:10px;margin-top:22px}.option{border:1px solid var(--border);border-radius:10px;padding:13px;display:flex;gap:10px;align-items:center;font-weight:400}.option:hover{background:#f9fafb}.option input{width:auto;margin:0}
+.exam-controls{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}.exam-controls #nextBtn,.exam-controls #submitExamBtn{margin-left:auto}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.result-grid div,.stats div{border:1px solid var(--border);border-radius:10px;padding:15px;text-align:center}.result-grid span,.stats span{display:block;color:var(--muted)}.result-grid strong,.stats strong{display:block;margin-top:6px;font-size:1.25rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.admin-top{display:flex;justify-content:space-between;align-items:start}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}th{background:#f9fafb}
+.modal{position:fixed;inset:0;background:rgba(16,24,40,.65);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-card{background:#fff;width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:14px;padding:22px}
+.prac-row{display:grid;grid-template-columns:1fr 110px;gap:12px;align-items:center;border-top:1px solid var(--border);padding:12px 0}.prac-row input{margin:0}
+footer{text-align:center;padding:24px;color:var(--muted)}
+@media(max-width:800px){.form-grid,.result-grid,.stats{grid-template-columns:1fr}.exam-layout{grid-template-columns:1fr}.sidebar{position:static}.app-header{align-items:flex-start;flex-direction:column;gap:14px}}
+@media print{.app-header,#loginView,#examView,#adminView,.actions,footer{display:none!important}.panel{box-shadow:none;border:1px solid #aaa}}
